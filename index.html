@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Birthday Gift — Start</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600&family=Amatic+SC:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- floating hearts container -->
+  <div id="heart-container"></div>
+
+  <!-- audio -->
+  <audio id="bgMusic" src="streetcar.mp3" loop autoplay></audio>
+
+  <!-- top nav -->
+<div id="top-nav">
+  <button class="nav-item" onclick="location.href='index.html'">Start</button>
+  <button class="nav-item" onclick="location.href='letter.html'">Letter</button>
+  <button class="nav-item" onclick="location.href='yesno.html'">Yes/No</button>
+  <button class="nav-item" onclick="location.href='photos.html'">Memories</button>
+  <button class="nav-item" onclick="location.href='brunei.html'">Brunei Trip</button>
+  <button class="nav-item" onclick="location.href='valentine-confession.html'">Confession</button>
+</div>
+
+  <!-- PAGES (Start / Envelope / YesNo) -->
+  <main id="app">
+    <!-- START -->
+    <section class="page active" id="page-start">
+      <div class="center-box">
+        <h1>Happy Birthday Baby 🎂💖</h1>
+        <p>I made something special for you...</p>
+        <div class="controls-row">
+          <button id="startBtn">Start</button>
+          <button id="muteBtn">Mute/Unmute 🎵</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENVELOPE -->
+    <section class="page" id="page-envelope">
+      <div class="center-box">
+        <h2>Open your letter</h2>
+
+        <div class="envelope-wrapper">
+          <!-- KEEP YOUR STRUCTURE but fixed and scrollable -->
+          <div id="envelope" class="close">
+            <div class="front flap"></div>
+            <div class="front pocket"></div>
+
+            <div class="letter" id="letter">
+              <!-- scrollable message area -->
+              <div class="words">
+                <p>Happy Birthday Baby! 🎂💖</p>
+                <p>Happy birthday, my everything. I’ve been thinking about how lucky I am to have you in my life, and I just had to put it into words. Every smile of yours, every laugh, every little look, it stays with me, makes my day brighter, and reminds me why you’re the one I can’t imagine life without.</p>
+                <p>I know I’ve made mistakes before, hurt you when I never should have, and maybe even left scars that words can’t fix. But I want you to know that I’ve learned, I’ve grown, and every day I carry a promise to be better, to love you better, to protect the happiness we share.</p>
+                <p>You’re not just my love, you’re my home, my safe place, my joy. No matter what life throws at us, I’ll fight for us, for every moment, every memory we create. I want to grow with you, laugh with you, and make sure you always feel as cherished as you truly are.</p>
+                <p>So today, on your special day, I hope you feel the love I carry in my heart for you, the same love that made me create this little surprise. Happy birthday, my love. Forever yours.</p>
+                <p>Love you always, can't wait for this trip with you. 💌</p>
+                <p style="height:40px"></p>
+              </div>
+            </div>
+
+            <div class="hearts">
+              <div class="heart a1"></div>
+              <div class="heart a2"></div>
+              <div class="heart a3"></div>
+            </div>
+          </div> <!-- /#envelope -->
+        </div>
+
+        <div class="reset nav-row">
+          <button id="openEnvelopeBtn">Open</button>
+          <button id="closeEnvelopeBtn">Close</button>
+        </div>
+
+        <div class="nav-buttons nav-row">
+          <button class="backBtn">Back</button>
+          <button class="nextBtn">Next</button> <!-- go to yes/no -->
+        </div>
+      </div>
+    </section>
+
+    <!-- YES/NO -->
+    <section class="page" id="page-yesno">
+      <div class="center-box">
+        <h2>Would you like to go on a date with me? ❤️</h2>
+        <div class="yesno-buttons">
+          <button id="yesBtn">Yes</button>
+          <button id="noBtn">No</button>
+        </div>
+
+        <div class="nav-buttons nav-row">
+          <button class="backBtn">Back</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

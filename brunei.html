@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Brunei Trip Plan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600&family=Amatic+SC:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="heart-container"></div>
+
+  <div id="top-nav">
+  <button class="nav-item" onclick="location.href='index.html'">Start</button>
+  <button class="nav-item" onclick="location.href='letter.html'">Letter</button>
+  <button class="nav-item" onclick="location.href='yesno.html'">Yes/No</button>
+  <button class="nav-item" onclick="location.href='photos.html'">Memories</button>
+  <button class="nav-item" onclick="location.href='brunei.html'">Brunei Trip</button>
+  <button class="nav-item" onclick="location.href='valentine-confession.html'">Confession</button>
+</div>
+
+  <main class="page" style="margin-top:70px;display:flex;justify-content:center;">
+    <div class="plan-slide center-box" style="width:95%;max-width:1100px;">
+      <div class="plan-left">
+        <h2>Our Brunei Trip Plan</h2>
+        <ul>
+          <li><strong>26 Sept – Arrival </strong> Pick her up, meet at Kuala Belait. Quick roam/Cafe Hop & settle bags. Evening: chill or go cafe/ have dinner at my house.</li>
+          <li><strong>27 Sept – SPECIAL DAYYYY:</strong>  hehe keeping this one a secret</li>
+          <li><strong>28 Sept – BACK BACKIE DAYYYY:</strong> Food hunting (Jollibee, local snacks), cafés, nice dinner just the two of you.</li>
+          <li><strong>29 Sept – Departure:</strong> Breakfast, pack, check-out, shuttle to Miri, flight back KL. im so gonna kiss you and make sure i dont regret anything baby</li>
+        </ul>
+      </div>
+<div class="plan-right">
+  <div class="photo-slot show">
+    <img src="photos/beach.jpg" alt="Pickup">
+  </div>
+  <div class="photo-slot show">
+    <img src="photos/cafe.jpg" alt="Lepak">
+  </div>
+  <div class="photo-slot show">
+    <img src="photos/food.jpg" alt="Cafe Day">
+  </div>
+  <div class="photo-slot show">
+    <img src="photos/food2.jpg" alt="Celebrate">
+  </div>
+  <div class="photo-slot show">
+    <img src="photos/pantai.jpg" alt="Fun & Food">
+  </div>
+</div>
+    </div>
+  </main>
+
+  <div style="text-align:center;margin-top:16px;">
+    <button onclick="location.href='photos.html'">Back</button>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Makes the main content visible on page load
+      const mainContent = document.querySelector('main.page');
+      if (mainContent) {
+        mainContent.classList.add('active');
+      }
+    });
+  </script>
+</body>
+</html>

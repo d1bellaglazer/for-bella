@@ -1,0 +1,418 @@
+/* fonts */
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600&family=Amatic+SC:wght@700&display=swap');
+
+
+/* base body */
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: 'Amatic SC', cursive;
+  background: linear-gradient(135deg,#ffd6e0 0%,#ffe3f0 100%);
+  color:#2b2b2b;
+}
+
+/* top nav */
+#top-nav{
+  position:fixed;top:0;left:0;width:100%;height:56px;
+  display:flex;justify-content:center;align-items:center;gap:10px;
+  background:rgba(255,182,193,0.95);z-index:999;padding:6px;
+}
+#top-nav .nav-item {
+  background: #ff4d6d;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#top-nav .nav-item:hover {
+  background: #ff4d6d;
+  color: #fff;
+}
+
+/* center-box */
+.center-box{margin-top:80px;background:rgba(255,255,255,0.95);padding:22px;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,0.12);max-width:720px;margin-left:auto;margin-right:auto;}
+
+/* pages (for single page app on index.html) */
+.page{display:none}
+.page.active{display:block}
+
+/* buttons */
+button{background:#ff4d6d;color:#fff;border:none;padding:10px 16px;border-radius:12px;font-size:16px;cursor:pointer}
+button:hover{transform:scale(1.03)}
+
+/* heart floating container */
+#heart-container{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:hidden;z-index:1}
+.floating-heart{position:absolute;width:18px;height:18px;background:#ff4d6d;clip-path:polygon(50% 0%,61% 14%,75% 14%,85% 25%,85% 40%,75% 50%,50% 70%,25% 50%,15% 40%,15% 25%,25% 14%,39% 14%);animation:floatUp linear forwards}
+@keyframes floatUp{0%{transform:translateY(0) scale(0.5)}100%{transform:translateY(-110vh) scale(1)}}
+
+/* envelope (using your HTML structure but fixed) */
+.envlope-wrapper{height:380px;display:flex;justify-content:center;align-items:center}
+#envelope{position:relative;width:320px;height:220px;border-radius:8px;margin:0 auto;background:#d9534f;box-shadow:0 6px 24px rgba(0,0,0,0.2)}
+.front{position:absolute;width:0;height:0;z-index:3}
+.flap{border-left:160px solid transparent;border-right:160px solid transparent;border-bottom:92px solid transparent;border-top:102px solid #d9534f;transform-origin:top;pointer-events:none}
+.pocket{border-left:160px solid #f5a3a2;border-right:160px solid #f5a3a2;border-bottom:96px solid #ff6f61;border-top:96px solid transparent;border-bottom-left-radius:6px;border-bottom-right-radius:6px;z-index:2}
+
+/* letter scrollable */
+.letter{position:relative;background:#fff;width:88%;margin:0 auto;height:84%;top:6%;border-radius:6px;box-shadow:0 2px 20px rgba(0,0,0,0.12);font-family:'Dancing Script',cursive;padding:14px;overflow-y:auto;z-index:1}
+.letter p{margin:.4rem 0;font-size:1.05rem}
+.letter::-webkit-scrollbar{width:6px}
+.letter::-webkit-scrollbar-thumb{background:#d9534f;border-radius:3px}
+
+/* hearts (seal & flying hearts inside envelope) */
+.hearts{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);z-index:4}
+.heart{width:34px;height:34px;background:#e60073;position:relative;transform:rotate(-45deg)}
+.heart:before,.heart:after{content:'';position:absolute;width:34px;height:34px;background:#e60073;border-radius:50%}
+.heart:before{top:-17px;left:0}
+.heart:after{left:17px;top:0}
+
+/* when opened/closed */
+.open .flap{transform:rotateX(180deg);transition:transform .6s ease;z-index:1}
+.close .flap{transform:rotateX(0deg);transition:transform .6s ease;z-index:5}
+.close .letter{transform:translateY(0);transition:transform .6s ease}
+.open .letter{transform:translateY(-120px);transition:transform .6s ease}
+
+/* nav rows and positions */
+.nav-row,.nav-buttons,.reset{display:flex;gap:10px;justify-content:center;margin-top:12px}
+
+/* Memories polaroids scattered */
+.photo.polaroid{
+  position:absolute;
+  background:#fff;
+  border:6px solid #fff;
+  border-radius:14px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.25);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:14px;
+  padding:6px;
+  transition: transform 0.3s ease-in-out;
+  will-change: transform;
+}
+.photo.polaroid:hover {
+  z-index: 5;
+  transform: scale(1.1) rotate(0deg) !important;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+.photo.polaroid:nth-of-type(1) {
+  top: 10%;
+  left: 5%;
+  width: 90px;
+  height: 90px;
+  transform: rotate(-10deg);
+}
+.photo.polaroid:nth-of-type(2) {
+  top: 25%;
+  left: 20%;
+  width: 90px;
+  height: 90px;
+  transform: rotate(5deg);
+}
+.photo.polaroid:nth-of-type(3) {
+  top: 15%;
+  left: 50%;
+  width: 90px;
+  height: 90px;
+  transform: rotate(-8deg);
+}
+.photo.polaroid:nth-of-type(4) {
+  top: 40%;
+  left: 70%;
+  width: 90px;
+  height: 90px;
+  transform: rotate(12deg);
+}
+.photo.polaroid:nth-of-type(5) {
+  top: 55%;
+  left: 10%;
+  width: 90px;
+  height: 90px;
+  transform: rotate(-4deg);
+}
+.photo.polaroid:nth-of-type(6) {
+  top: 30%;
+  left: 80%;
+  width: 90px;
+  height: 90px;
+  transform: rotate(15deg);
+}
+.photo.polaroid:nth-of-type(7) {
+  top: 50%;
+  left: 45%;
+  width: 90px;
+  height: 90px;
+  transform: rotate(-15deg);
+}
+.photo.polaroid:nth-of-type(8) {
+  top: 65%;
+  left: 25%;
+  width: 90px;
+  height: 90px;
+  transform: rotate(8deg);
+}
+.photo.polaroid:nth-of-type(9) {
+  top: 75%;
+  left: 60%;
+  width: 90px;
+  height: 90px;
+  transform: rotate(-10deg);
+}
+.photo.polaroid:nth-of-type(10) {
+  top: 80%;
+  left: 35%;
+  width: 90px;
+  height: 210px;
+  transform: rotate(6deg);
+}
+
+/* Brunei plan side-by-side */
+.plan-slide{display:flex;gap:22px;height:80vh;align-items:center;justify-content:center;width:95%;max-width:1100px;margin:0 auto}
+.plan-left{flex:1;background:rgba(255,255,255,0.95);padding:22px;border-radius:14px;box-shadow:0 8px 25px rgba(0,0,0,0.12);overflow:auto}
+.plan-right{flex:1;display:flex;flex-direction:column;gap:14px}
+.plan-right .photo-slot{flex:1;background:#fff;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,0.12);display:flex;align-items:center;justify-content:center;font-size:18px;opacity:0;transform:translateY(20px);transition:all .6s ease}
+.plan-right .photo-slot.show{opacity:1;transform:translateY(0)}
+
+*{
+	box-sizing: border-box;
+}
+
+h1,
+p {
+	font-family: "Quicksand";
+  font-optical-sizing: auto;
+}
+
+h1 {
+	font-weight: 200;
+}
+
+body {
+	margin: 0px;
+}
+
+.instruction{
+	position: absolute;
+	font-size: 1.6rem;
+	color: rgba(255, 0, 0, 0.554);
+	top: 36%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+}
+
+.container {
+	position: relative;
+	width: 100%;
+	height: 100vh;
+	overflow: hidden;
+}
+
+.heart {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	text-align: center;
+	transform: translate(-50%, -50%);
+	transition: transform 2s;
+	z-index: 1;
+	cursor: pointer;
+}
+
+.heart > img {
+	width: 50px;
+	height: auto;
+
+	animation-name: beat;
+	animation-duration: 2s;
+	animation-timing-function: ease-in-out;
+	animation-iteration-count: infinite;
+	animation-play-state: running;
+}
+
+.message {
+	padding: 25px;
+	background-color: #eee;
+	font-family: "Quicksand", serif;
+  font-optical-sizing: auto;
+	font-size: clamp(16px, 10vw, 17px);
+	text-align: justify;
+	line-height: 1.5em;
+	width: 80%;
+	max-width: 550px;
+	height: 78%;
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	z-index: 0;
+
+	animation-name: openmsg;
+	animation-duration: 2s;
+	animation-timing-function: linear;
+	animation-play-state: paused;
+	animation-fill-mode: forwards;
+	box-shadow: 0 10px 20px rgba(0, 0, 0, 0.19), 0 6px 6px rgba(0, 0, 0, 0.23);
+	border-radius: 5px;
+	overflow: scroll;
+	scrollbar-width: none;
+}
+ 
+.message .sincere{
+	text-align: left;
+	font-family: "Cinzel, serif";
+	font-size: 14px;
+	line-height: 1.2em;
+}
+
+.message .sincere p{
+	margin: 0;
+}
+
+@keyframes beat {
+	0% {
+		width: 50px;
+	}
+	25% {
+		width: 58px;
+	}
+	30% {
+		width: 50px;
+	}
+	50% {
+		width: 45px;
+	}
+	60% {
+		width: 50px;
+	}
+	75% {
+		width: 58px;
+	}
+	100% {
+		width: 50px;
+	}
+}
+
+@keyframes openmsg {
+	0% {
+		height: 0px;
+		padding: 0px 20px;
+	}
+	100% {
+		height: 75%;
+		padding: 20px 20px;
+	}
+}
+
+@keyframes heartMove {
+	0% {
+		top: 50%
+	}
+	100% {
+		top: 85%;
+		transform: translate(-50%, 0);
+	}
+}
+
+.openNor {
+	animation-direction: normal;
+	animation-play-state: running;
+}
+
+.closeNor {
+	animation-direction: reverse;
+	animation-play-state: running;
+}
+
+.no-anim {
+	animation: none;
+}
+
+.closed {
+	height: 0px;
+	padding: 0px 20px;
+}
+
+.bottom {
+	bottom: 5px;
+}
+
+.openHer {
+	animation-name: heartMove;
+	animation-duration: 2s;
+	animation-timing-function: linear;
+	animation-play-state: running;
+	animation-fill-mode: forwards;
+}
+
+.closeHer {
+	animation-name: heartMove;
+	animation-duration: 2s;
+	animation-timing-function: linear;
+	animation-play-state: running;
+	animation-direction: reverse;
+	animation-fill-mode: forwards;
+}
+
+.beating > img {
+	animation-name: beat;
+	animation-duration: 2s;
+	animation-timing-function: ease-in-out;
+	animation-iteration-count: infinite;
+	animation-play-state: running;
+}
+
+.openedHer {
+	top: 85%;
+	transform: translate(-50%, 0);
+}
+
+.plan-right .photo-slot img {
+    width: 100%;      /* image will fit the slot */
+    height: auto;     /* keeps aspect ratio */
+    border-radius: 12px;  /* optional, matches your design */
+    object-fit: cover;    /* crops nicely if image ratio doesn't match slot */
+}
+
+.plan-right .photo-slot {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.plan-right .photo-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;  /* ensures square crop */
+}
+
+.plan-right {
+    flex: 1 1 45%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 columns for top rows */
+    grid-auto-rows: 150px;                 /* each row is same height */
+    gap: 12px;
+    justify-items: center;
+}
+.plan-right .photo-slot:nth-of-type(5) {
+    grid-column: 1 / -1;   /* makes the last photo span both columns */
+    width: 50%;            /* optional, smaller than full width */
+    padding-top: 50%;      /* keeps it square-ish */
+
+	
+}
+
+.plan-right .photo-slot img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
